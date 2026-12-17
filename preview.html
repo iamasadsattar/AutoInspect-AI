@@ -22,7 +22,114 @@ dialog{width:min(400px,94%);padding:26px}dialog::backdrop{background:#000a}#stat
 @media(max-width:600px){main{width:94%;margin:18px auto}#welcome aside{padding:12px 5px}h1{font-size:clamp(34px,9.7vw,48px)}aside p{font-size:15px}#guestBtn{width:100%}#guestBtn+small{display:block;text-align:center;margin:7px 0}#editor .grid{grid-template-columns:1fr}#filters{display:block}#filters select{width:100%}h2{font-size:23px}header{padding:14px 4%}#steps{font-size:13px;gap:14px}nav button{flex:auto;padding:8px}#stats{gap:6px;grid-template-columns:repeat(3,1fr)}#stats .tile{font-size:12px;padding:9px}#account{gap:5px}#welcome section{padding:20px}}
 @media print{*{color:black!important;background:white!important;box-shadow:none!important}article{border:0;overflow:visible}tr,.tile{break-inside:avoid}.bar{display:none}main{width:100%}table{font-size:12px}}
 </style>
-<header><strong><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#53efc1" stroke-width="3"><path d="M3 13V4H12M24 4H33V13M3 23V32H12M24 32H33V23M9 24L17 11H20L27 24M4 20H32"/></svg>AutoInspect <em>AI</em></strong><div id=account>Pakistan &nbsp; / &nbsp; PKR</div></header>
+<style>
+@media screen{
+html,body{height:100dvh;min-height:0;overflow:hidden}
+body{line-height:1.4}
+header{height:clamp(50px,8vh,72px);padding:0 4%;flex-wrap:nowrap;gap:6px}
+header strong{white-space:nowrap}
+#account{flex-wrap:nowrap;min-width:0}
+#account span{max-width:16vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+main{width:min(94%,1150px);margin:6px auto;min-height:0}
+footer,.inactive,#welcome section>p:last-child{display:none}
+#welcome{min-height:0;padding-top:clamp(4px,4vh,44px);gap:5%}
+#welcome aside{padding:0}
+#hero{max-height:30vh}
+#welcome h1{font-size:clamp(32px,4.7vw,66px)}
+section,article{margin:0;padding:clamp(14px,2vw,28px);overflow:visible}
+#editor,#garage,article{max-width:1000px;margin:auto}
+#editor section{min-height:min(44vh,420px)}
+#editor h2:before{content:none}
+h2,h3,p,details,#stats,#pair{margin:9px 0}
+h2{font-size:clamp(21px,2.4vw,30px)}
+h3{font-size:18px}
+p,td,th{line-height:1.4}
+button,input,select,textarea,#account button{padding:9px 13px;min-height:40px}
+input,select,textarea{margin:5px 0 10px}
+textarea{resize:none}
+nav{justify-content:center;margin:6px auto 12px;gap:6px}
+nav button{flex:none}
+#steps{position:static;background:none;overflow:visible;padding:0 0 10px;gap:5px}
+#steps button{flex:1;font-size:14px;padding:6px;border-radius:6px}
+#steps [aria-current=step]{background:#184039;color:var(--mint);box-shadow:inset 0 -3px var(--mint)}
+.pager{gap:8px;margin:10px 0;flex-wrap:nowrap}
+.pager select{width:auto;max-width:52%;margin:0;font-weight:600}
+#save{width:auto}
+.tile{padding:12px}
+#bodyMap{height:min(43vh,390px)}
+#editor .split{grid-template-columns:1fr 1.3fr;align-items:center}
+#picture{width:auto!important;max-width:100%;max-height:34vh;display:block;margin:auto}
+#picture[hidden]{display:none}
+#resultImage figure{display:grid;justify-items:center;margin:5px 0!important}
+#resultImage figure>div{max-width:100%;width:fit-content}
+#resultImage img{width:auto!important;max-width:100%;max-height:25vh}
+#cards,#stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cards h3{line-height:1.25}
+#cards button{width:100%}
+#filters{display:flex}
+#filters select{width:40%}
+#checks label{display:flex;align-items:center}
+input[type=checkbox]{min-height:0;width:18px;height:18px;margin:9px;flex:none;vertical-align:middle}
+td,th{padding:6px}
+#reportRoot table{table-layout:fixed}
+#reportRoot table th:last-child{width:34%}
+#reportRoot ul{columns:2;padding-left:20px;line-height:1.7}
+.actions .row{gap:6px}
+#recovery:not([hidden]){position:fixed;z-index:9;inset:0;margin:auto;height:fit-content;width:min(92vw,460px);padding:24px;box-shadow:0 0 0 150vmax #000b}
+#recovery button{display:block;margin-top:14px}
+#msg{position:static;margin-bottom:5px}
+@media(max-width:980px){
+#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#welcome{max-width:560px;gap:14px;padding-top:0;grid-template-columns:1fr}
+#welcome aside p,#guestBtn+small,#welcome aside .eyebrow{display:none}
+#welcome h1{font-size:28px;margin:5px 0}
+#welcome h1 br{display:none}
+#welcome h1 em{margin-left:.25em}
+#hero{max-height:20vh}
+#guestBtn{width:100%}
+#editor .grid{grid-template-columns:1fr 1fr}
+#steps{display:none}
+}
+@media(max-width:640px){
+body{font-size:14px}
+header strong{font-size:16px;gap:4px}
+header svg{width:22px}
+header em{font-size:10px}
+#account span{max-width:20vw}header:has(#account button) strong{font-size:0;gap:0}header:has(#account button) strong em{display:none}
+#account button,button,nav button{font-size:13px;padding:8px 9px}
+nav{flex-wrap:nowrap;gap:4px;margin:5px 0 9px}
+nav button{flex:auto}
+#welcome h1{font-size:clamp(20px,5.6vw,28px);text-align:center}
+#welcome section{padding:15px}
+#hero{max-height:18vh}
+#welcome:has(#reset[open]) #hero{display:none}
+#cards{grid-template-columns:1fr}
+#editor .grid,.grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>*{min-width:0}
+label,#checks label{font-size:13px}
+#editor .split{grid-template-columns:36% 1fr;gap:10px}
+#bodyMap{height:32vh;padding:3px}
+#editor section{min-height:0}
+#editor #fields input{font-size:14px;padding:8px}
+#editor input,#editor select{padding:8px}
+#checks label{font-size:12px;min-height:50px}
+input[type=checkbox]{margin:6px}
+#stats .tile,.tile{padding:9px;font-size:12px}
+#stats strong,.tile strong{font-size:16px}
+.pager select{font-size:13px;padding:7px;flex:1}
+#reportRoot article:has(.sheet.inactive:first-of-type) .actions{display:none}#reportRoot article:has([data-title="Overview"].inactive) .actions{display:none}#reportRoot article:has([data-title="Overview"].inactive)>p{display:none}#reportRoot ul{columns:1;line-height:1.5}
+td,th{font-size:12px;padding:5px 3px}
+#reportRoot .grid:nth-of-type(2){grid-template-columns:repeat(3,1fr)}
+.row{gap:6px}
+#filters{gap:6px}
+#filters select{width:45%}
+#filters input,#filters select{font-size:14px;padding:7px}
+}
+@media(max-height:650px){#welcome #hero,#welcome aside p,#welcome section>.eyebrow{display:none}#welcome{gap:7px}#welcome section{padding:12px}section,article{padding:10px}#welcome h1{margin:3px}#stats{margin:4px 0}}
+@media(max-height:480px) and (orientation:landscape){#welcome{grid-template-columns:1fr 1fr;max-width:none}#editor .grid{grid-template-columns:repeat(3,1fr)}}
+}
+@media print{main{zoom:1!important}.pager,.actions{display:none!important}.sheet{display:block!important}article{overflow:visible}}
+</style><header><strong><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#53efc1" stroke-width="3"><path d="M3 13V4H12M24 4H33V13M3 23V32H12M24 32H33V23M9 24L17 11H20L27 24M4 20H32"/></svg>AutoInspect <em>AI</em></strong><div id=account>Pakistan &nbsp; / &nbsp; PKR</div></header>
 <div id=busy role=status></div>
 <dialog id=settings><form id=prefs><h2>Buyer settings</h2><label>Display name<input id=nickname required maxlength=40></label><label>Default budget (PKR)<input id=limit type=number min=0 max=9999999999></label><p>Applied to new inspections only.</p><button>Save settings</button> <button class=soft type=button onclick="el('settings').close()">Cancel</button></form></dialog>
 <main><div id=msg role=alert></div>
@@ -52,19 +159,19 @@ dialog{width:min(400px,94%);padding:26px}dialog::backdrop{background:#000a}#stat
 <section><span class=eyebrow>Buyer workspace</span><h2>Welcome back</h2><p>Sign in to manage your inspections and compare saved cars.</p><form id=sign><label>Username<input autocomplete=username id=user placeholder="Your username" pattern="[a-z0-9_]{3,30}" required></label><small>Use 3–30 lowercase letters, numbers or underscores</small><label>Password<input type=password autocomplete=current-password id=pass required minlength=10 maxlength=128 placeholder="At least 10 characters"></label><div class=row><button>Sign in</button><button type=button class=soft onclick="if(el('sign').reportValidity())login('signup')">Create account</button></div></form><details id=reset><summary>Forgot password?</summary><p>Enter your username above, your new password in the password field and your saved one-time recovery code here.</p><input id=code type=password autocomplete=off placeholder="Recovery code"><button onclick="if(el('sign').reportValidity())login('recover')">Reset password</button></details><p>Keep registration numbers, personal IDs and seller contact details out of your notes.</p></section></div>
 <div id=workspace hidden><div id=recovery class=warn hidden></div><nav id=tabs></nav>
 <div id=garage></div>
-<div id=editor hidden><div id=steps></div><section><div class=row><h2>Vehicle & costs</h2><button class=soft onclick="clearForm()">Start blank</button></div><p id=mode></p><div class=grid><label>Vehicle and year<input id=car maxlength=90 placeholder="2019 Honda Civic"></label><label>Mileage (km)<input id=mileage type=number min=0 max=9999999></label><label>Asking price (PKR)<input id=price type=number min=1></label><label>Immediate repairs<input type=number id=repair value=0 min=0></label><label>Transfer and other costs<input id=fees type=number value=0 min=0></label><label>Budget (optional)<input id=budget type=number min=0></label></div><div id=estimate class=tile></div></section>
+<div id=editor hidden><div id=steps role="group" aria-label="Inspection steps"></div><section><div class=row><h2>Vehicle & costs</h2><button class=soft onclick="clearForm()">Start blank</button></div><p id=mode></p><div class=grid><label>Vehicle and year<input id=car maxlength=90 placeholder="2019 Honda Civic"></label><label>Mileage (km)<input id=mileage type=number min=0 max=9999999></label><label>Asking price (PKR)<input id=price type=number min=1></label><label>Immediate repairs<input type=number id=repair value=0 min=0></label><label>Transfer and other costs<input id=fees type=number value=0 min=0></label><label>Budget (optional)<input id=budget type=number min=0></label></div><div id=estimate class=tile></div></section>
 <section><h2>Lahore price reference</h2><label>Comparable vehicle<select id=model onchange="update()"></select></label><div id=pricing></div></section><section><h2>Body inspection</h2><p>Select a panel on the vehicle or from the list. Record one visible finding per area. Use notes for additional damage.</p>
 <div class=split><svg id=bodyMap viewBox="0 0 300 470" style="max-height:440px;width:100%" aria-label="Top view of vehicle, front facing up">
 <text x="150" y="18" text-anchor="middle">FRONT ↑</text><rect x="56" y="30" width="188" height="425" rx="62" fill="#203e3d"/>
 <path d="M96 148H204L186 194H114ZM115 309H185L200 347H100Z" fill="#558c91"/>
 <g id=shapes stroke="#163d36" stroke-width="2"></g></svg>
 <div><label>Panel<select id=part></select></label><label>Observation<select id=mark></select></label>
-<div id=summary class=tile></div><h3>AI photo inspection</h3><p>Choose a close-up of the selected panel. Crop out people and registration plates. <span id=privacy>Scan sends a resized copy to the app server for texture analysis.</span> The app does not save the photo.</p>
-<input id=damage type=file accept="image/*"><button id=scan type=button>Scan selected panel</button><div id=resultImage></div><p id=finding role=status></p><button class=soft id=accept hidden>Record suggestion</button></div></div></section><section><h2>Paint survey</h2><label><input id=skip type=checkbox onchange="el('survey').hidden=this.checked">Continue without a gauge</label><div id=survey><p>Use comparable metal panels and a calibrated gauge. Enter 3–10 readings per panel in µm, separated by spaces. Measure four or more panels.</p><div id=fields class=grid></div></div>
-<details><summary>Optional · Compare two paint areas in a photo</summary>
+<div id=summary class=tile></div></div></div></section><section><h2>Photo scan</h2><p id="scanPanel"></p><p>Choose a close-up of the selected panel. Crop out people and registration plates. <span id=privacy>Scan sends a resized copy to the app server for texture analysis.</span> The app does not save the photo.</p>
+<input id=damage type=file accept="image/*"><button id=scan type=button>Scan selected panel</button><div id=resultImage></div><p id=finding role=status></p><button class=soft id=accept hidden>Record suggestion</button></section><section><h2>Paint survey</h2><label><input id=skip type=checkbox onchange="el('survey').hidden=this.checked">Continue without a gauge</label><div id=survey><p>Use comparable metal panels and a calibrated gauge. Enter 3–10 readings per panel in µm, separated by spaces. Measure four or more panels.</p><div id=fields class=grid></div></div>
+</section><section><h2>Paint comparison</h2><details open><summary>Optional · Compare two paint areas in a photo</summary>
 <p>Use a side-on photo in even light. Tap two flat areas with similar lighting. Avoid reflections. Only the selected patch averages are compared in your browser. No photo is stored.</p>
 <input id=photo type=file accept="image/*"><canvas id=picture hidden style="width:100%;cursor:crosshair"></canvas><p id=diff></p></details></section>
-<section><h2>Buyer checklist</h2><p>Mark only the checks you have completed.</p><progress id=progress></progress><div id=checks class=grid></div><label>Inspection notes<textarea id=notes maxlength=800 rows=3 placeholder="Record visible damage, quotes and questions for the inspector"></textarea></label><button id=save onclick="save()">Analyze and save report</button></section></div>
+<section><h2>Buyer checklist</h2><p>Mark only the checks you have completed.</p><progress id=progress></progress><div id=checks class=grid></div></section><section><h2>Review & save</h2><div id="recap" class="tile"></div><label>Inspection notes<textarea id=notes maxlength=800 rows=3 placeholder="Record visible damage, quotes and questions for the inspector"></textarea></label><button id=save onclick="save()">Analyze and save report</button></section></div>
 <div id=reportRoot hidden></div><div id=detail hidden></div></div></main><footer>AutoInspect AI · Preliminary inspection aid · No guarantee of factory paint or mechanical condition</footer>
 <!--REACT--><script>
 function inspect(d){
@@ -146,14 +253,14 @@ function draw(){
 let p=el('part').value
 el('mark').value=marks[p]||labels[0]
 el('shapes').innerHTML=paths.map((d,i)=>'<path style="cursor:pointer" onclick="choose('+i+')" d="'+d+'" fill="'+(!marks[parts[i]]?'#d4e0dd':marks[parts[i]]===labels[1]?'#61dbab':'#ffbd76')+'" '+(parts[i]===p?'stroke="#265cfc" stroke-width="5"':'')+'><title>'+parts[i]+'</title></path>').join('')
-el('summary').textContent=Object.keys(marks).length+' / 11 reviewed · Grey unchecked, green clear, amber review. '+Object.entries(marks).map(([k,v])=>k+' — '+v).join(' • ')
+el('summary').textContent=Object.keys(marks).length+' / 11 reviewed. Grey unchecked, green clear, amber review.'
 }
 function clearScan(){ui.scan(null);suggestion=null;el('accept').hidden=true;el('finding').textContent=''}
 function choose(i){el('part').value=parts[i];clearScan();draw()}
 el('part').onchange=()=>{clearScan();draw()}
 el('damage').onchange=clearScan
 el('mark').onchange=()=>{let p=el('part').value,v=el('mark').value;if(v===labels[0])delete marks[p];else marks[p]=v;draw()}
-el('accept').onclick=()=>{if(suggestion){marks[el('part').value]=suggestion;el('notes').value=(el('notes').value+'\n'+el('part').value+' · '+el('accept').dataset.reason).trim().slice(0,800);clearScan();draw()}}
+el('accept').onclick=()=>{if(suggestion){marks[el('part').value]=suggestion;el('notes').value=(el('notes').value+'\n'+el('part').value+' · '+el('accept').dataset.reason).trim().slice(0,800);clearScan();draw();step(2)}}
 el('scan').onclick=async()=>{
 clearScan()
 let file=el('damage').files[0],p=el('part').value
@@ -175,10 +282,88 @@ const money=n=>'PKR '+n.toLocaleString('en-PK'),safe=v=>String(v??'').replaceAll
 let more=false,reports=[],local=false,sample=false,seq=0,activeUser='',count=null
 const boxes=()=>Array.from(el('checks').querySelectorAll('input'))
 let editing=null,profile={nickname:'',budget:0}
-document.querySelectorAll('#editor section').forEach((section,i)=>{
-section.id='step'+i
-el('steps').innerHTML+='<a href="#step'+i+'">'+['01 Vehicle','02 Market','03 Body','04 Paint','05 Checklist'][i]+'</a>'
+
+
+const stages=Array.from(document.querySelectorAll('#editor section'))
+const titles=['Vehicle','Market','Body','Scan','Gauge','Colour','Checks','Finish']
+let stage=0
+function control(text,fn,secondary=false){
+ const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn
+ if(secondary)b.className='soft'
+ return b
+}
+const bar=document.createElement('div')
+bar.className='row pager';el('editor').append(bar)
+const back=control('Back',()=>step(stage-1),true),next=control('Next',()=>step(stage+1))
+const jump=document.createElement('select');jump.setAttribute('aria-label','Inspection step')
+titles.forEach((name,i)=>{
+ jump.add(new Option((i+1)+' / 8   '+name,i))
+ el('steps').append(control(name,()=>step(i),true))
 })
+jump.onchange=()=>step(+jump.value)
+bar.append(back,jump,next,el('save'))
+function step(i){
+ stage=i;el('msg').textContent=''
+ stages.forEach((s,k)=>{s.hidden=k!==i;el('steps').children[k].setAttribute('aria-current',k===i?'step':'false')})
+ jump.value=i;back.disabled=!i;next.hidden=i===7;el('save').hidden=i!==7
+ next.textContent=i===6?'Review':'Next \u2192'
+ el('scanPanel').textContent='Selected panel: '+el('part').value+'  \u00b7  Change in Body'
+ el('recap').textContent=(el('car').value||'Vehicle missing')+'  \u00b7  '+el('estimate').textContent+'  \u00b7  '+Object.keys(marks).length+' panels reviewed'
+}
+step(0)
+function sheets(parent){
+ const paint=parent.querySelector('[data-title="Paint"]')
+ if(paint&&innerWidth<700&&paint.querySelector('table')){
+  const table=paint.querySelector('table'),rows=Array.from(table.tBodies[0].rows)
+  const extra=paint.querySelector('details')
+  let anchor=paint
+  for(let j=3;j<rows.length;j+=3){
+   const pane=document.createElement('div'),t=table.cloneNode(false)
+   pane.className='sheet';pane.dataset.title='Paint '+(j/3+1)
+   t.append(table.tHead.cloneNode(true));t.createTBody().append(...rows.slice(j,j+3))
+   pane.append(t);anchor.after(pane);anchor=pane
+  }
+  anchor.append(extra)
+ }
+ const pages=Array.from(parent.querySelectorAll('.sheet'))
+ parent.querySelector('.pager')?.remove()
+ const pager=document.createElement('div');pager.className='row pager noprint'
+ const pick=document.createElement('select');pick.setAttribute('aria-label','Report section')
+ const prev=control('Previous',()=>turn(+pick.value-1),true),forward=control('Next',()=>turn(+pick.value+1))
+ pages.forEach((p,i)=>pick.add(new Option((i+1)+' / '+pages.length+'   '+p.dataset.title,i)))
+ function turn(i){
+  pages.forEach((p,k)=>p.classList.toggle('inactive',i!==k))
+  pick.value=i;prev.disabled=i===0;forward.disabled=i===pages.length-1
+ }
+ pick.onchange=()=>turn(+pick.value);pager.append(prev,pick,forward)
+ pages[0].before(pager);turn(0)
+}
+function pairPages(){
+ const root=el('pair'),table=root.querySelector('table'),rows=Array.from(table.tBodies[0].rows)
+ ;[['Costs',0,3],['Budget',3,6],['Body',6,8],['Paint',8,10],['Checklist',10,11]].forEach(([title,start,end])=>{
+  const page=document.createElement('div'),t=table.cloneNode(false)
+  page.className='sheet';page.dataset.title=title
+  t.append(table.tHead.cloneNode(true));t.createTBody().append(...rows.slice(start,end));page.append(t);root.append(page)
+ })
+ table.remove();sheets(root)
+}
+// Measure the active panel after React commits or a viewport change.
+// Use the natural layout first, reserving scaling for small screens.
+let frame
+function scheduleFit(){
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>{
+  const main=document.querySelector('main'),height=window.innerHeight-document.querySelector('header').offsetHeight-22
+  main.style.zoom='1';main.style.width=""
+  const need=main.offsetHeight
+  if(need>height){let lo=.1,hi=1;for(let n=0;n<7;n++){const z=(lo+hi)/2;main.style.zoom=String(z);if(main.getBoundingClientRect().height<=height)lo=z;else hi=z}main.style.zoom=String(lo)}
+ })
+}
+new MutationObserver(scheduleFit).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','open'],characterData:true})
+window.addEventListener('resize',scheduleFit)
+document.addEventListener('load',scheduleFit,true);document.addEventListener('toggle',scheduleFit,true)
+scheduleFit()
+
 function page(id){
 el('reportRoot').hidden=true
 for(let k of ['garage','editor','detail'])el(k).hidden=k!==id
@@ -209,12 +394,12 @@ if(reports.length<2)return
 page('detail')
 ui.navigation({active:'compare',multiple:true,go:page,pair:compare})
 let select=(id,n)=>'<label>Vehicle '+id+'<select id="pick'+id+'" onchange="changePair(this)">'+reports.map((a,k)=>'<option value="'+k+'" '+(k===n?'selected':'')+'>#'+(k+1)+' · '+safe(a.car)+' · '+money(a.total)+'</option>').join('')+'</select></label>'
-el('detail').innerHTML='<article><div class=row><h2>Compare vehicles</h2><button onclick="print()">Print / PDF</button></div><div class="grid noprint">'+select('A',i)+select('B',j)+'</div><div id=pair>'+comparison(reports[i],reports[j])+'</div></article>'
+el('detail').innerHTML='<article><div class=row><h2>Compare vehicles</h2><button onclick="print()">Print / PDF</button></div><div class="grid noprint">'+select('A',i)+select('B',j)+'</div><div id=pair>'+comparison(reports[i],reports[j])+'</div></article>';pairPages()
 }
 function changePair(changed){
 let a=el('pickA'),b=el('pickB')
 if(a.value===b.value)(changed===a?b:a).value=String((+changed.value+1)%reports.length)
-el('pair').innerHTML=comparison(reports[+a.value],reports[+b.value])
+el('pair').innerHTML=comparison(reports[+a.value],reports[+b.value]);pairPages()
 }
 function garage(){
 ui.garage({reports,local,count,more,money,open:detail,start:()=>{clearForm();page('editor')},older:()=>api('older',{before:Math.min(...reports.map(a=>a.id))})})
@@ -228,9 +413,9 @@ page('editor')
 }
 function detail(i){
 page('detail');el('detail').hidden=true;el('reportRoot').hidden=false
-ui.report({a:reports[i],others:reports,parts,money,edit:()=>editReport(i),revise:()=>{fill(reports[i]);page('editor')},remove:()=>removeReport(i)})
+ui.report({a:reports[i],others:reports,parts,money,edit:()=>editReport(i),revise:()=>{fill(reports[i]);page('editor')},remove:()=>removeReport(i)});sheets(el("reportRoot").querySelector("article"))
 }
-function clearForm(){
+function clearForm(){if(!el("editor").hidden)step(0);
 editing=null
 el('save').textContent='Analyze and save report'
 marks={};choose(0);el('damage').value='';el('model').value=''
@@ -296,7 +481,7 @@ if(i<0)throw Error('Report no longer exists')
 reports.splice(i,1);a.id=editing
 }
 reports.unshift(a);clearForm();detail(0)
-}else api('inspect',{...d,id:editing})}catch(e){el('msg').textContent=e.message;window.scrollTo(0,0)}
+}else api('inspect',{...d,id:editing})}catch(e){step(/panel|reading|paint|gauge/i.test(e.message)?4:0);el('msg').textContent=e.message}
 }
 function removeReport(i){
 if(!confirm('Permanently delete this report?'))return
