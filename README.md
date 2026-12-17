@@ -1,12 +1,18 @@
 # AutoInspect AI
 
-University of Lahore • Introduction to AI • Asad Sattar • 70177634
+University of Lahore | Introduction to AI | Asad Sattar | 70177634
 
-A used-car buyer records paint readings and body observations, reviews photo texture, compares costs and saves private inspection reports. This is a local tested build with a separate Vercel and PostgreSQL entry point. The photo pilot uses three licensed images. No user interviews or field accuracy results are claimed.
+A used-car buyer records paint readings and body observations, reviews photo texture, compares costs and saves private inspection reports. The production app runs on Vercel with Neon PostgreSQL. Local development uses SQLite. The photo pilot uses three licensed images. No user interviews or field accuracy results are claimed.
+
+## [Open the live application](https://autoinspect-ai-70177634.vercel.app)
+
+Choose **Explore sample report** for temporary guest access. For persistent reports, create a personal account or use the separately supplied evaluator login. Open **Demo Alto 2022** for a synthetic inspection. The bonnet median of 245 µm stands out against a 108 µm vehicle median. Ask an inspector to recheck it before drawing conclusions about repairs.
+
+The production check on 17 December 2026 covered the health endpoint, both course accounts, a report save and retrieval after signing out, refreshing and signing in again. The app sends images to the server for texture analysis. Each account can request up to eight scans per hour. Only upload photos you have permission to use.
 
 ## Start locally
 
-Use Node 24 and npm. On Windows run start.cmd from the extracted folder. Alternatively run npm install and npm run dev, then open http://127.0.0.1:3000. The SQLite database is created on first launch. For the standalone sample without a server, open public/index.html from the ZIP. preview.html is the source template only.
+Use Node 24 and npm. Run npm install and npm run dev, then open http://127.0.0.1:3000. The SQLite database is created on first launch. After npm run build, open public/index.html for the standalone guest sample. preview.html is the source template only.
 
 Choose Explore sample report and compare the two cars. To test photos, create a disposable buyer account using an unused lowercase name and a long unique password. Save the recovery code privately. There are no public default credentials. Start an inspection, choose a panel, select a close-up, scan and review it. You can accept a suggestion, correct it manually, and save. Use only consented images without people or identifiable plates.
 
@@ -33,9 +39,9 @@ Verify /healthz, /features, sign-up, save, reload, sign-out, second-device login
 
 ## Credits and limits
 
-The fixed Lahore asking-price snapshot contains individual PakWheels source links visible in the editor. It is not a transaction dataset or a guarantee of fair value. Gauge review was tested with controlled perturbations only. Sessions, screenshots, and test outputs are described in submission/AutoInspect_Report.pdf. OpenAI Codex assisted with code, testing, documentation, analysis and slides. Review and explain each part before presenting. Third-party components include React, Express, Sharp, postgres.js, esbuild and Playwright. See package metadata for licenses.
+The fixed Lahore asking-price snapshot contains individual PakWheels source links visible in the editor. It is not a transaction dataset or a guarantee of fair value. Gauge review was tested with controlled perturbations only. OpenAI Codex assisted with code, testing, documentation, analysis and slides. Review and explain each part before presenting. Third-party components include React, Express, Sharp, postgres.js, esbuild and Playwright. See package metadata for licenses.
 
 ## Reproducible photo pilot
 
-Run node evaluate.cjs evaluation/labels.json. The three licensed Commons photos, author credits, source URLs, licence links and preliminary AI-assisted labels are in evaluation/. The redistributed JPEGs are unmodified Wikimedia previews. The first annotated derivative is under CC BY-SA 4.0. Report Appendix A explains the annotated previews. Two of three damaged examples had at least one matching highlight, with six matches in twelve highlights. No clean images were included. Labels were chosen before prediction but lack independent expert review. See submission/Demo-Guide.md for the planned live recording.
+Run node evaluate.cjs evaluation/labels.json. The three licensed Commons photos, author credits, source URLs, licence links and preliminary AI-assisted labels are in evaluation/. The redistributed JPEGs are unmodified Wikimedia previews. The first annotated derivative is under CC BY-SA 4.0. Report Appendix A explains the annotated previews. Two of three damaged examples had at least one matching highlight, with six matches in twelve highlights. No clean images were included. Labels were chosen before prediction but lack independent expert review.
 
