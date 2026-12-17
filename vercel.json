@@ -1,0 +1,54 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/features",
+      "destination": "/api?route=features"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api?route=healthz"
+    },
+    {
+      "source": "/profile",
+      "destination": "/api?route=profile"
+    },
+    {
+      "source": "/scan",
+      "destination": "/api?route=scan"
+    },
+    {
+      "source": "/inspect",
+      "destination": "/api?route=inspect"
+    },
+    {
+      "source": "/history",
+      "destination": "/api?route=history"
+    },
+    {
+      "source": "/older",
+      "destination": "/api?route=older"
+    },
+    {
+      "source": "/login",
+      "destination": "/api?route=login"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api?route=logout"
+    },
+    {
+      "source": "/signup",
+      "destination": "/api?route=signup"
+    },
+    {
+      "source": "/recover",
+      "destination": "/api?route=recover"
+    },
+    {
+      "source": "/delete",
+      "destination": "/api?route=delete"
+    }
+  ]
+}
