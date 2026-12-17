@@ -1,0 +1,155 @@
+{
+  "cases": [
+    {
+      "file": "0.jpg",
+      "reference": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "predicted": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "reason": "Inspect the highlighted texture changes. Reflections, dirt and panel edges can look similar to scratches."
+    },
+    {
+      "file": "1.jpg",
+      "reference": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "predicted": [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "reason": "Inspect the highlighted texture changes. Reflections, dirt and panel edges can look similar to scratches."
+    },
+    {
+      "file": "2.jpg",
+      "reference": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "predicted": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "reason": "Inspect the highlighted texture changes. Reflections, dirt and panel edges can look similar to scratches."
+    }
+  ],
+  "positive": 3,
+  "localized": 2,
+  "negative": 0,
+  "negativeWithHighlights": 0,
+  "unreadable": 0,
+  "hitRate": 0.6666666666666666,
+  "negativeHighlightRate": null
+}

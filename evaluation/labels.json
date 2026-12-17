@@ -1,0 +1,101 @@
+[
+  {
+    "file": "0.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_car_front_bumper.jpg",
+    "cells": [
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "author": "Santeri Viinamäki",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "file": "1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_damage_on_fender_observed_in_a_parking_lot.jpg",
+    "cells": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "author": "Shixart1985 / Nenad Stojković",
+    "license": "CC BY 2.0",
+    "terms": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "file": "2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Damaged_car_door.jpg",
+    "cells": [
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "author": "Garitzko",
+    "license": "Public domain",
+    "terms": "https://commons.wikimedia.org/wiki/File:Damaged_car_door.jpg"
+  }
+]
