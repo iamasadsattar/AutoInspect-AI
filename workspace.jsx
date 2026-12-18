@@ -53,6 +53,28 @@ window.ui={
  account:props=>render('account',<Account {...props}/>),
  scan:(data,src)=>render('resultImage',<Scan data={data} src={src}/>)
 }
+function ReviewPlan({a,parts,money}){
+ const marks=a.marks||{}
+ const missing=parts.filter(k=>!marks[k]||marks[k]==='Unclear')
+ const visual=parts.filter(k=>marks[k]&&!['No visible issue','Unclear'].includes(marks[k]))
+ const repeat=a.rows.filter(r=>r.action.startsWith('Repeat')).map(r=>r.name)
+ const diff=a.rows.filter(r=>r.action.startsWith('Investigate'))
+ const priorities=[]
+ const borderline=a.rows.filter(r=>r.nearLimit).map(r=>r.name)
+ if(borderline.length)priorities.push(['Near the review threshold',borderline.join(', ')+'. Repeat these measurements before relying on the result.'])
+ if(a.margin<0)priorities.push(['Budget gap','Reduce the asking price by '+money(-a.margin)+' or revise your budget.'])
+ if(!a.budget)priorities.push(['Budget missing','Set a spending limit including fees and repairs.'])
+ if(repeat.length)priorities.push(['Repeat inconsistent readings',repeat.join(', ')+'. Check calibration and repeat at the same points.'])
+ if(diff.length)priorities.push(['Verify unusual readings',diff.map(r=>r.name+' '+(r.um>a.base?'+':'')+Math.round((r.um-a.base)*100/a.base)+'%').join(', ')+' against the vehicle median. Request repair records.'])
+ if(!a.rows.length)priorities.push(['Paint unmeasured','Measure at least four comparable metal panels before assessing paint.'])
+ if(visual.length)priorities.push(['Get repair quotes',visual.map(k=>k+' ('+marks[k]+')').join(', ')+'. Include quotes in your repair allowance.'])
+ if(missing.length)priorities.push(['Finish the walkaround',missing.length+' panels still unchecked or unclear. Start with '+missing.slice(0,2).join(' and ')+'.'])
+ if(a.todo.length)priorities.push(['Verify before paying',a.todo.slice(0,2).join(' / ')+'. See Checklist for all outstanding items.'])
+ if(!priorities.length)priorities.push(['Review the evidence','No outstanding checks recorded. Confirm the seller documents and condition independently.'])
+ return <div className="sheet" data-title="Next actions"><h3>Before you make an offer</h3>
+ <div className="plan">{priorities.map(([k,v],i)=><div key={k}><b>{i+1}. {k}</b><p>{v}</p></div>)}</div>
+ <p>Based on the information entered. This is not a safety certificate or an appraisal.</p></div>
+}
 function InspectionReport({a,others,parts,money,edit,revise,remove}){
  const marks=Object.entries(a.marks||{})
  const overlap=marks.filter(([name,v])=>a.review.includes(name)&&!['Unclear','No visible issue'].includes(v))
@@ -64,15 +86,17 @@ function InspectionReport({a,others,parts,money,edit,revise,remove}){
  <div className="sheet" data-title="Overview"><div className="grid">{stats.slice(0,2).map(([k,v])=><div key={k} className="tile">{k}<strong>{v}</strong></div>)}</div>
  <p>Price {money(a.price)} · Repairs {money(a.repairs)} · Other costs {money(a.fees)}</p>
  <div className="grid">{stats.slice(2).map(([k,v])=><div key={k} className="tile">{k}<strong>{v}</strong></div>)}</div>
- </div><div className="sheet" data-title="Paint">
+ <button className="soft noprint" style={{marginTop:10}} onClick={e=>{const pick=e.currentTarget.closest("article").querySelector(".pager select");pick.selectedIndex=Array.from(pick.options).findIndex(o=>o.text.includes("Next actions"));pick.dispatchEvent(new Event("change"))}}>View next actions →</button></div><div className="sheet" data-title="Paint">
  {!!overlap.length&&<p className="warn">Recheck in daylight · {overlap.map(([k,v])=>k+' ('+v+')').join(', ')}. Both the readings and the visual inspection raised questions.</p>}
  {a.rows.length?<><h3>Paint survey · {a.base} µm median</h3>
  <p>K-means groups panels by thickness. Separate rules flag variation within a panel or a large difference from the vehicle median.</p>
  <table><thead><tr><th>Panel</th><th>Median µm</th><th>Group</th><th>Action</th></tr></thead><tbody>
- {a.rows.map(r=><tr key={r.name} className={a.review.includes(r.name)?'flag':''}><td>{r.name}<div className="bar"><i style={{width:100*r.um/Math.max(...a.rows.map(t=>t.um))+'%'}}/></div></td><td>{r.um}</td><td>{r.group}</td><td>{r.action}</td></tr>)}</tbody></table>
- <details><summary>Measurements and decision rules</summary>{a.rows.map(r=><p key={r.name}>{r.name} · {r.samples?.join(', ')}</p>)}Repeat if the range exceeds 30% of the vehicle median. Investigate deviations larger than both 25% of that median and three median absolute deviations.</details></>:<p className="warn">No paint measurements. Paint condition was not assessed.</p>}
- </div><div className="sheet" data-title="Body & price"><h3>Body observations</h3><p>{marks.map(([k,v])=>k+' — '+v).join(' · ')||'No observations recorded'}</p>
+ {a.rows.map(r=><tr key={r.name} className={a.review.includes(r.name)?'flag':''}><td>{r.name}<div className="bar"><i style={{width:100*r.um/Math.max(...a.rows.map(t=>t.um))+'%'}}/></div></td><td>{r.um}</td><td>{r.group}</td><td>{r.nearLimit?"Near limit, repeat":r.action}</td></tr>)}</tbody></table>
+ <details><summary>Measurements and decision rules</summary>{a.rows.map(r=><p key={r.name}>{r.name} · {r.samples?.join(', ')}</p>)}Readings within 10% below the review threshold get a precautionary repeat reminder. Repeat if the range exceeds 30% of the vehicle median. Investigate deviations larger than both 25% of that median and three median absolute deviations.</details></>:<p className="warn">No paint measurements. Paint condition was not assessed.</p>}
+ </div><ReviewPlan a={a} parts={parts} money={money}/><div className="sheet" data-title="Body & price"><h3>Body observations</h3><p>{marks.map(([k,v])=>k+' — '+v).join(' · ')||'No observations recorded'}</p>
  {a.market&&<><h3>Lahore price reference</h3><p>{a.market.n} asking prices · {money(a.market.median)} median. Mileage and condition can change the comparison. View listing links in the editor.</p></>}
+ {a.marketCheck&&<div className="tile">Mean absolute error on {a.marketCheck.n} held-out listings <strong>{money(a.marketCheck.mae)}</strong>
+ {a.marketCheck.outside?'Your mileage falls outside the sample. ':''}Each listing was compared with the median of the others. Actual sale prices are unknown.</div>}
  {!!costs.length&&<p>Median total for {costs.length} other loaded reports of this trim · {money((costs[mid]+costs[costs.length-1-mid])/2)}. Revisions can include the same car.</p>}
  </div><div className="sheet" data-title="Checklist"><h3>Follow-up tasks</h3>{a.todo.length?<ul>{a.todo.map((v,i)=><li key={i}>{v}</li>)}</ul>:<p>All checklist items marked complete.</p>}
  </div>{(a.notes||"No notes recorded").match(/[\s\S]{1,280}/g).map((text,i)=><div key={i} className="sheet" data-title={"Notes "+(i+1)}><p style={{whiteSpace:"pre-wrap"}}>{text}</p></div>)}<div className="actions">

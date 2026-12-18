@@ -24,7 +24,7 @@ dialog{width:min(400px,94%);padding:26px}dialog::backdrop{background:#000a}#stat
 </style>
 <style>
 @media screen{
-html,body{height:100dvh;min-height:0;overflow:hidden}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}.plan>div{background:#142b36;padding:12px 14px;border:1px solid #294553;border-radius:12px}.plan p{margin:4px 0 0;color:#d4e1e5}.plan b{font-size:15px}html,body{height:100dvh;min-height:0;overflow:hidden}
 body{line-height:1.4}
 header{height:clamp(50px,8vh,72px);padding:0 4%;flex-wrap:nowrap;gap:6px}
 header strong{white-space:nowrap}
@@ -167,42 +167,14 @@ td,th{font-size:12px;padding:5px 3px}
 <g id=shapes stroke="#163d36" stroke-width="2"></g></svg>
 <div><label>Panel<select id=part></select></label><label>Observation<select id=mark></select></label>
 <div id=summary class=tile></div></div></div></section><section><h2>Photo scan</h2><p id="scanPanel"></p><p>Choose a close-up of the selected panel. Crop out people and registration plates. <span id=privacy>Scan sends a resized copy to the app server for texture analysis.</span> The app does not save the photo.</p>
-<input id=damage type=file accept="image/*"><button id=scan type=button>Scan selected panel</button><div id=resultImage></div><p id=finding role=status></p><button class=soft id=accept hidden>Record suggestion</button></section><section><h2>Paint survey</h2><label><input id=skip type=checkbox onchange="el('survey').hidden=this.checked">Continue without a gauge</label><div id=survey><p>Use comparable metal panels and a calibrated gauge. Enter 3–10 readings per panel in µm, separated by spaces. Measure four or more panels.</p><div id=fields class=grid></div></div>
+<input id=damage type=file accept="image/*"><button id=scan type=button>Scan selected panel</button><div id=resultImage></div><p id=finding role=status></p><button class=soft id=accept hidden>Record suggestion</button></section><section><h2>Paint survey</h2><label><input id=skip type=checkbox onchange="el('survey').hidden=this.checked">Continue without a gauge</label><div id=survey><p>Use comparable metal panels and a calibrated gauge. Enter 3–10 readings per panel in µm, separated by spaces. Measure four or more panels.</p><div id=fields class=grid></div><div class=tile role=status id=gaugeResult></div></div>
 </section><section><h2>Paint comparison</h2><details open><summary>Optional · Compare two paint areas in a photo</summary>
 <p>Use a side-on photo in even light. Tap two flat areas with similar lighting. Avoid reflections. Only the selected patch averages are compared in your browser. No photo is stored.</p>
 <input id=photo type=file accept="image/*"><canvas id=picture hidden style="width:100%;cursor:crosshair"></canvas><p id=diff></p></details></section>
 <section><h2>Buyer checklist</h2><p>Mark only the checks you have completed.</p><progress id=progress></progress><div id=checks class=grid></div></section><section><h2>Review & save</h2><div id="recap" class="tile"></div><label>Inspection notes<textarea id=notes maxlength=800 rows=3 placeholder="Record visible damage, quotes and questions for the inspector"></textarea></label><button id=save onclick="save()">Analyze and save report</button></section></div>
 <div id=reportRoot hidden></div><div id=detail hidden></div></div></main><footer>AutoInspect AI · Preliminary inspection aid · No guarantee of factory paint or mechanical condition</footer>
 <!--REACT--><script>
-function inspect(d){
-const median=a=>{let b=a.slice().sort((a,b)=>a-b),i=b.length>>1;return (b[i]+b[b.length-1-i])/2}
-if(!d.car?.trim()||d.car.length>90||!Number.isSafeInteger(d.price)||d.price<=0||!(d.repairs>=0&&Number.isSafeInteger(d.repairs)))throw Error('Check vehicle and amounts')
-const fees=d.fees??0,budget=d.budget??0
-if(![fees,budget,d.price+d.repairs+fees].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error('Use whole, non-negative PKR amounts')
-if(!d.panels||Array.isArray(d.panels)||Object.keys(d.panels).length>12)throw Error('Check panel data')
-let rows=Object.entries(d.panels).map(([name,s])=>{
-let a=s.trim().split(/[ ,]+/).map(Number)
-if(a.length<3||a.length>10||a.some(x=>!Number.isFinite(x)||x<=0||x>5000))throw Error('Enter 3–10 positive readings per measured panel')
-return {name,samples:a,um:median(a),spread:Math.max(...a)-Math.min(...a)}
-})
-if(!rows.length&&d.skip===true)return {car:d.car.trim(),price:d.price,repairs:d.repairs,fees,budget,todo:d.todo,rows:[],base:null,total:d.price+d.repairs+fees,review:[],margin:budget?budget-d.price-d.repairs-fees:null,created:new Date().toISOString()}
-if(rows.length<4)throw Error('Measure at least four comparable panels')
-let values=rows.map(r=>r.um),base=median(values),mad=median(values.map(x=>Math.abs(x-base)))
-// Two-centroid Lloyd clustering, fit separately per car.
-let low=Math.min(...values),high=Math.max(...values)
-for(let i=0;i<20&&low<high;i++){
-let mid=(low+high)/2,mean=a=>a.reduce((s,x)=>s+x,0)/a.length
-low=mean(values.filter(x=>x<=mid));high=mean(values.filter(x=>x>mid))
-}
-for(let r of rows){
-r.group=low===high?'Single':r.um>(low+high)/2?'Upper':'Lower'
-r.action=r.spread>base*.3?'Repeat at consistent points':Math.abs(r.um-base)>Math.max(3*mad,.25*base)?'Investigate difference':'Near vehicle baseline'
-}
-const total=d.price+d.repairs+fees
-const review=rows.filter(r=>r.action!=='Near vehicle baseline').map(r=>r.name)
-return {car:d.car.trim(),price:d.price,repairs:d.repairs,fees,budget,todo:d.todo,rows,base,total,review,margin:budget?budget-total:null,created:new Date().toISOString()}
-}
-
+/* SHARED ANALYSIS */
 const el=id=>document.getElementById(id),names=['Roof','Bonnet','Boot','Left front door','Right front door','Left rear door','Right rear door','Left fender','Right fender']
 el('fields').innerHTML=names.map((n,i)=>'<label>'+n+'<input id=p'+i+' placeholder="e.g. 105 108 102"></label>').join('')
 el('checks').innerHTML=['Ownership and registration match','Chassis number matches records','Service history checked','Independent mechanical inspection','Test drive completed','Transfer costs confirmed','Service invoices reviewed','Tyre condition checked','Accident disclosures reviewed','Seller authority verified','Outstanding dues checked','Written agreement reviewed'].map(n=>'<label><input type=checkbox> '+n+'</label>').join('')
@@ -226,19 +198,6 @@ if(!first){first=rgb;el('diff').textContent='First RGB sample '+rgb.join(', ')+'
 el('diff').textContent='RGB samples ('+first+') and ('+rgb+'). Mean absolute channel difference '+(rgb.reduce((s,x,i)=>s+Math.abs(x-first[i]),0)/3).toFixed(1)+' of 255. Shadows and reflections also change this value. It cannot establish repainting. Tap to restart.'
 first=null}
 
-const comps={"Toyota Corolla Altis Automatic 1.6 2021":[["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12357021",5000000,100000,"Dec 10, 2026"],["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12067202",4850000,83000,"Nov 21, 2026"],["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12226354",5950000,23500,"Nov 08, 2026"],["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12336549",5000000,99000,"Dec 04, 2026"],["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12371317",5450000,41000,"Dec 14, 2026"],["https://www.pakwheels.com/used-cars/toyota-corolla-2021-for-sale-in-lahore-12339100",5525000,106000,"Dec 05, 2026"]],"Suzuki Alto VXR 2022":[["https://www.pakwheels.com/used-cars/suzuki-alto-2022-for-sale-in-lahore-12204178",2750000,29750,"Dec 12, 2026"],["https://www.pakwheels.com/used-cars/suzuki-alto-2022-for-sale-in-lahore-12250757",2550000,29000,"Nov 22, 2026"],["https://www.pakwheels.com/used-cars/suzuki-alto-2022-for-sale-in-lahore-12266300",2600000,66253,"Dec 15, 2026"],["https://www.pakwheels.com/used-cars/suzuki-alto-2022-for-sale-in-lahore-12293531",2610000,70000,"Nov 25, 2026"],["https://www.pakwheels.com/used-cars/suzuki-alto-2022-for-sale-in-lahore-12371513",2700000,66566,"Dec 14, 2026"]],"Honda City 1.3 i-VTEC 2018":[["https://www.pakwheels.com/used-cars/honda-city-2018-for-sale-in-lahore-12364672",4000000,28000,"Dec 12, 2026"],["https://www.pakwheels.com/used-cars/honda-city-2018-for-sale-in-lahore-12344458",3550000,85000,"Dec 06, 2026"],["https://www.pakwheels.com/used-cars/honda-city-2018-for-sale-in-lahore-12316058",3200000,173984,"Dec 11, 2026"],["https://www.pakwheels.com/used-cars/honda-city-2018-for-sale-in-lahore-12369117",3250000,145000,"Dec 14, 2026"]],"Suzuki Cultus VXL 2020":[["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12250418",3030000,64868,"Dec 04, 2026"],["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12339867",3250000,36243,"Dec 05, 2026"],["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12271140",2975000,89200,"Nov 19, 2026"],["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12293201",2640000,101426,"Dec 12, 2026"],["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12191763",2450000,90000,"Oct 30, 2026"],["https://www.pakwheels.com/used-cars/suzuki-cultus-2020-for-sale-in-lahore-12361256",3300000,40000,"Dec 11, 2026"]],"Honda Civic Oriel 1.8 i-VTEC CVT 2019":[["https://www.pakwheels.com/used-cars/honda-civic-2019-for-sale-in-lahore-12361656",4950000,85000,"Dec 12, 2026"],["https://www.pakwheels.com/used-cars/honda-civic-2019-for-sale-in-lahore-11634415",5400000,88000,"Nov 29, 2026"],["https://www.pakwheels.com/used-cars/honda-civic-2019-for-sale-in-lahore-12315275",5600000,84000,"Dec 01, 2026"]]}
-const parts=['Bonnet','Roof','Boot','Left fender','Right fender','Left front door','Right front door','Left rear door','Right rear door','Front bumper','Rear bumper']
-const labels=['Unchecked','No visible issue','Dent','Scratch','Crack','Paint chip','Other damage','Unclear']
-function benchmark(key){
-if(!Object.hasOwn(comps,key))return null
-let list=comps[key],p=list.map(x=>x[1]).sort((a,b)=>a-b)
-return {key,median:(p[Math.floor(p.length/2)]+p[Math.floor((p.length-1)/2)])/2,min:p[0],max:p.at(-1),n:p.length}
-}
-function extras(d){
-let marks={}
-for(let p of parts)if(labels.includes(d.marks?.[p])&&d.marks[p]!=='Unchecked')marks[p]=d.marks[p]
-return {marks,market:benchmark(d.model)}
-}
 let marks={},suggestion=null
 const paths=['M97 71H203V146H97Z','M114 196H186V307H114Z','M97 350H203V414H97Z','M94 72V156H62Q60 78 94 72','M206 72V156H238Q240 78 206 72','M62 158H95L109 201V246H62Z','M238 158H205L191 201V246H238Z','M62 248H109V307L94 346H62Z','M238 248H191V307L206 346H238Z','M75 69Q90 31 130 34H170Q212 31 225 69Z','M75 416H225Q210 454 170 451H130Q90 454 75 416']
 el('part').innerHTML=parts.map(x=>'<option>'+x+'</option>').join('')
@@ -247,7 +206,9 @@ el('model').innerHTML='<option value="">No matching trim</option>'+Object.keys(c
 function priceInfo(key,ask){
 let r=benchmark(key)
 if(!r)return 'Select an exact match for a Lahore price comparison.'
-return '<b>'+safe(key)+' · '+money(r.median)+' median</b><p>'+r.n+' asking prices from '+money(r.min)+' to '+money(r.max)+'. '+(ask?money(Math.abs(ask-r.median))+(ask<r.median?' below':ask>r.median?' above':' difference from')+' median.':'')+' Snapshot as of 17 Dec 2026. Not sold prices. No mileage or condition adjustment.</p><details><summary>PakWheels listings</summary>'+comps[key].map(([url,price,km,date])=>'<p><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+money(price)+'</a> · '+km+' km · '+date+'</p>').join('')+'</details>'
+const check=marketCheck(key,el('mileage').value),near=check.nearest
+const context='<p>Typical error in this snapshot (mean absolute): '+money(check.mae)+'. Each listing was compared with the median of the other '+(check.n-1)+'.</p>'+(near?'<p>'+(check.outside?'<b>Outside the listed mileage range.</b> ':'')+'Closest mileage: <a target="_blank" rel="noopener noreferrer" href="'+near[0]+'">'+near[2].toLocaleString()+' km at '+money(near[1])+'</a></p>':'')
+return '<b>'+safe(key)+' · '+money(r.median)+' median</b><p>'+r.n+' asking prices from '+money(r.min)+' to '+money(r.max)+'. '+(ask?money(Math.abs(ask-r.median))+(ask<r.median?' below':ask>r.median?' above':' difference from')+' median.':'')+' Snapshot as of 17 Dec 2026. Not sold prices. No mileage or condition adjustment.</p>'+context+'<details><summary>PakWheels listings</summary>'+comps[key].map(([url,price,km,date])=>'<p><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+money(price)+'</a> · '+km+' km · '+date+'</p>').join('')+'</details>'
 }
 function draw(){
 let p=el('part').value
@@ -256,11 +217,19 @@ el('shapes').innerHTML=paths.map((d,i)=>'<path style="cursor:pointer" onclick="c
 el('summary').textContent=Object.keys(marks).length+' / 11 reviewed. Grey unchecked, green clear, amber review.'
 }
 function clearScan(){ui.scan(null);suggestion=null;el('accept').hidden=true;el('finding').textContent=''}
-function choose(i){el('part').value=parts[i];clearScan();draw()}
-el('part').onchange=()=>{clearScan();draw()}
+function choose(i){el('damage').value='';el('part').value=parts[i];clearScan();draw()}
+el('part').onchange=()=>{el('damage').value='';clearScan();draw()}
 el('damage').onchange=clearScan
 el('mark').onchange=()=>{let p=el('part').value,v=el('mark').value;if(v===labels[0])delete marks[p];else marks[p]=v;draw()}
-el('accept').onclick=()=>{if(suggestion){marks[el('part').value]=suggestion;el('notes').value=(el('notes').value+'\n'+el('part').value+' · '+el('accept').dataset.reason).trim().slice(0,800);clearScan();draw();step(2)}}
+el('accept').onclick=()=>{
+ if(!suggestion)return
+ const panel=el('part').value
+ const note=(el('notes').value+'\n'+panel+' (photo): '+el('accept').dataset.reason).trim()
+ if(note.length>800){el('finding').textContent='Notes are full. Shorten them on Finish before recording this scan.';return}
+ el('notes').value=note
+ if(!marks[panel]&&suggestion!=='Unclear')marks[panel]=suggestion
+ clearScan();draw();step(2)
+}
 el('scan').onclick=async()=>{
 clearScan()
 let file=el('damage').files[0],p=el('part').value
@@ -274,8 +243,9 @@ let image=c.toDataURL('image/jpeg',.8).split(',')[1]
 let r=await (await fetch('/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,p})})).json()
 if(p!==el('part').value||file!==el('damage').files[0])return
 if(!r.label)throw Error(r.error||'Sign in again.')
-ui.scan(r,'data:image/jpeg;base64,'+image);el('finding').textContent='Possible finding: '+r.label+'. '+r.reason+' Verify in person before recording.'
-suggestion=r.label;el('accept').hidden=false;el('accept').textContent='Record '+r.label+' and scan notes';el('accept').dataset.reason=r.engine+' · '+r.reason
+ui.scan(r,'data:image/jpeg;base64,'+image);el('finding').textContent=(r.label==='Unclear'?'No damage type confirmed. ':'Possible '+r.label+'. ')+r.reason+' Verify in person before recording.'
+if(!r.regions.length){el('finding').textContent='Retake needed. '+r.reason;return}
+suggestion=r.label;el('accept').hidden=false;el('accept').textContent=marks[p]||r.label==='Unclear'?'Add scan notes only':'Record '+r.label+' and scan notes';el('accept').dataset.reason=r.engine+' · '+r.reason
 }catch(e){el('finding').textContent=e.message}finally{scanStatus()}
 }
 const money=n=>'PKR '+n.toLocaleString('en-PK'),safe=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -303,6 +273,7 @@ titles.forEach((name,i)=>{
 jump.onchange=()=>step(+jump.value)
 bar.append(back,jump,next,el('save'))
 function step(i){
+ if(i===4)previewGauge()
  stage=i;el('msg').textContent=''
  stages.forEach((s,k)=>{s.hidden=k!==i;el('steps').children[k].setAttribute('aria-current',k===i?'step':'false')})
  jump.value=i;back.disabled=!i;next.hidden=i===7;el('save').hidden=i!==7
@@ -441,9 +412,21 @@ let extra=+el('fees').value+ +el('repair').value,limit=+el('budget').value
 el('estimate').textContent='Estimated total · '+money(+el('price').value+extra)+(limit?' • Maximum offer within budget · '+(limit<extra?'Expenses exceed budget':money(limit-extra)):'')
 el('progress').max=boxes().length;el('progress').value=boxes().filter(x=>x.checked).length
 }
-el('editor').oninput=update
+el('editor').oninput=()=>{update();if(stage===4)previewGauge()}
+function previewGauge(){
+ const note=el('gaugeResult')
+ if(!note)return
+ const panels=Object.fromEntries(names.map((name,i)=>[name,el('p'+i).value.trim()]).filter(([,v])=>v))
+ const n=Object.keys(panels).length
+ try{
+  const a=inspect({car:'Preview',price:1,repairs:0,panels})
+  const border=a.rows.filter(r=>r.nearLimit).map(r=>r.name)
+  note.textContent=n+' measured | Median '+a.base+' µm | '+(a.review.length?'Recheck '+a.review.join(', '):'No outliers flagged. This does not verify original paint.')+(border.length?' Near limit, repeat: '+border.join(', '):'')
+ }catch(e){note.textContent=n<4?n+' of 4 minimum panels entered. '+(4-n)+' more needed.':e.message}
+}
+
 function input(){
-if(el('mileage').value&&!el('mileage').checkValidity())throw Error('Check the mileage');let panels={}
+if(!el('mileage').checkValidity())throw Error('Check the mileage');let panels={}
 if(!el('skip').checked)names.forEach((n,i)=>{let s=el('p'+i).value.trim();if(s)panels[n]=s})
 return {marks,model:el('model').value,car:el('car').value,price:+el('price').value,fees:+el('fees').value,repairs:+el('repair').value,budget:+el('budget').value,notes:el('notes').value,mileage:el('mileage').value,sample,panels,skip:el('skip').checked,todo:boxes().filter(x=>!x.checked).map(x=>x.parentNode.textContent.trim())}
 }

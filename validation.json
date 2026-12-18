@@ -1,0 +1,298 @@
+{
+  "market": {
+    "method": "Leave one listing out within each trim, remaining median vs asking price",
+    "n": 24,
+    "maePKR": 347708,
+    "groups": [
+      {
+        "trim": "Toyota Corolla Altis Automatic 1.6 2021",
+        "n": 6,
+        "mae": 570833,
+        "errors": [
+          450000,
+          600000,
+          950000,
+          450000,
+          450000,
+          525000
+        ],
+        "outside": false,
+        "nearest": null
+      },
+      {
+        "trim": "Suzuki Alto VXR 2022",
+        "n": 5,
+        "mae": 88000,
+        "errors": [
+          145000,
+          105000,
+          55000,
+          40000,
+          95000
+        ],
+        "outside": false,
+        "nearest": null
+      },
+      {
+        "trim": "Honda City 1.3 i-VTEC 2018",
+        "n": 4,
+        "mae": 425000,
+        "errors": [
+          750000,
+          300000,
+          350000,
+          300000
+        ],
+        "outside": false,
+        "nearest": null
+      },
+      {
+        "trim": "Suzuki Cultus VXL 2020",
+        "n": 6,
+        "mae": 280000,
+        "errors": [
+          55000,
+          275000,
+          55000,
+          390000,
+          580000,
+          325000
+        ],
+        "outside": false,
+        "nearest": null
+      },
+      {
+        "trim": "Honda Civic Oriel 1.8 i-VTEC CVT 2019",
+        "n": 3,
+        "mae": 366667,
+        "errors": [
+          550000,
+          125000,
+          425000
+        ],
+        "outside": false,
+        "nearest": null
+      }
+    ]
+  },
+  "syntheticGauge": [
+    {
+      "baseline": 100,
+      "changePercent": -40,
+      "flags": 9,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": -25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": -10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": 0,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": 10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": 25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 100,
+      "changePercent": 40,
+      "flags": 9,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": -40,
+      "flags": 9,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": -25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": -10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": 0,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": 10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": 25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 150,
+      "changePercent": 40,
+      "flags": 9,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": -40,
+      "flags": 9,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": -25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": -10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": 0,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": 10,
+      "flags": 0,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": 25,
+      "flags": 3,
+      "trials": 9
+    },
+    {
+      "baseline": 200,
+      "changePercent": 40,
+      "flags": 9,
+      "trials": 9
+    }
+  ],
+  "images": [
+    {
+      "file": "0.jpg",
+      "variants": [
+        {
+          "name": "original",
+          "highlights": 4,
+          "hits": 2
+        },
+        {
+          "name": "dimmer",
+          "highlights": 4,
+          "hits": 2
+        },
+        {
+          "name": "brighter",
+          "highlights": 4,
+          "hits": 2
+        },
+        {
+          "name": "compressed",
+          "highlights": 4,
+          "hits": 2
+        }
+      ]
+    },
+    {
+      "file": "1.jpg",
+      "variants": [
+        {
+          "name": "original",
+          "highlights": 4,
+          "hits": 4
+        },
+        {
+          "name": "dimmer",
+          "highlights": 4,
+          "hits": 4
+        },
+        {
+          "name": "brighter",
+          "highlights": 4,
+          "hits": 4
+        },
+        {
+          "name": "compressed",
+          "highlights": 4,
+          "hits": 4
+        }
+      ]
+    },
+    {
+      "file": "2.jpg",
+      "variants": [
+        {
+          "name": "original",
+          "highlights": 4,
+          "hits": 0
+        },
+        {
+          "name": "dimmer",
+          "highlights": 4,
+          "hits": 0
+        },
+        {
+          "name": "brighter",
+          "highlights": 0,
+          "hits": 0
+        },
+        {
+          "name": "compressed",
+          "highlights": 4,
+          "hits": 0
+        }
+      ]
+    }
+  ],
+  "syntheticQualityControls": [
+    {
+      "grey": 5,
+      "reason": "Too dark. Take another photo in even light."
+    },
+    {
+      "grey": 120,
+      "reason": "Very little detail. Check focus and move closer."
+    },
+    {
+      "grey": 250,
+      "reason": "Highlights are clipped. Avoid glare."
+    }
+  ],
+  "limitations": "Only three original photographs with provisional labels. Transforms are correlated. No independent clean car photographs, confirmed repairs or transaction prices."
+}

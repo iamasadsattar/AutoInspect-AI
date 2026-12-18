@@ -45,3 +45,11 @@ The fixed Lahore asking-price snapshot contains individual PakWheels source link
 
 Run node evaluate.cjs evaluation/labels.json. The three licensed Commons photos, author credits, source URLs, licence links and preliminary AI-assisted labels are in evaluation/. The redistributed JPEGs are unmodified Wikimedia previews. The first annotated derivative is under CC BY-SA 4.0. Report Appendix A explains the annotated previews. Two of three damaged examples had at least one matching highlight, with six matches in twelve highlights. No clean images were included. Labels were chosen before prediction but lack independent expert review.
 
+
+## Buyer review and validation, 18 December 2026
+
+Open a report and select **View next actions** for a list based on the entered costs, unresolved panels, gauge deviations and outstanding checks. A repeat reminder is a precaution within 10% below the calculated deviation threshold, separate from the original review count. Use comparable metal panels. A uniform repaint can go undetected. Texture-only scans append notes without overwriting manual findings. Rejected images need a retake.
+
+Run `node validation.cjs` for the checks recorded in `validation.json`. The median of the other listings for each trim had a mean absolute error of PKR 347,708 across 24 held-out asking prices. No transactions or future listings were tested. In 189 synthetic gauge scenarios, changes of 40% in either direction were flagged in all 54 trials, compared with 18 of 54 at 25%. These are simulations, not vehicle-level accuracy estimates. The same two of three original photos had a matching highlight across brightness and compression variants. The missed door dent remained a miss. Synthetic flat fields test image quality rejection only. Independent clean vehicles and technician labels are still needed.
+
+Run `node mobile.cjs` after building for viewport and interaction regression tests. For isolated development only, `stress-local.cjs` uses a disposable PostgreSQL instance on loopback port 55671 and creates test data. Never point load tests at production.
